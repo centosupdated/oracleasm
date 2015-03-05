@@ -1,0 +1,3 @@
+Requires: kernel >= 3.10.0-229.el7
+Requires: kernel < 3.10.0-230.el7
+Provides: oracleasm = %{version}-%{release}
