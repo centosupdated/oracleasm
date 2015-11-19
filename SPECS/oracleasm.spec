@@ -1,24 +1,25 @@
 %define kmod_name		oracleasm
 %define kmod_driver_version	2.0.8
-%define kmod_rpm_release	8
-%define kmod_git_hash		73eec1df4b6aec6e850db5015d74dbf6dee01e01	
-%define kmod_kernel_version    3.10.0-229.el7
-%define kernel_version         3.10.0-229.el7
+%define kmod_rpm_release	15
+%define kmod_git_hash		73eec1df4b6aec6e850db5015d74dbf6dee01e01
+%define kmod_kernel_version	3.10.0-326.el7
+%define kernel_version		3.10.0-326.el7
 %define kmod_kbuild_dir		drivers/block/oracleasm
 
 
 %{!?dist: %define dist .el7}
 
-Source0:	%{kmod_name}-%{kmod_driver_version}.tar.bz2			
-Source1:	%{kmod_name}.files			
-Source2:	depmodconf			
-Source3:	find-requires.ksyms			
-Source4:	find-provides.ksyms			
-Source5:	kmodtool			
-Source6:	symbols.greylist-x86_64			
+Source0:	%{kmod_name}-%{kmod_driver_version}.tar.bz2
+Source1:	%{kmod_name}.files
+Source2:	depmodconf
+Source3:	find-requires.ksyms
+Source4:	find-provides.ksyms
+Source5:	kmodtool
+Source6:	symbols.greylist-x86_64
 Source7:	oracleasm.preamble
 
 Patch0:         oracleasm.patch
+Patch1:         classify-device-connectivity-issues-as-global-errors.patch
 
 %define __find_requires %_sourcedir/find-requires.ksyms
 %define __find_provides %_sourcedir/find-provides.ksyms %{kmod_name} %{?epoch:%{epoch}:}%{version}-%{release}
@@ -46,6 +47,7 @@ ExclusiveArch:  x86_64
 %prep
 %setup
 %patch0 -p1
+%patch1 -p1
 
 set -- *
 mkdir source
@@ -105,6 +107,35 @@ fi
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Mon Oct 26 2015 Petr Oros <poros@redhat.com> 2.0.8-15
+- For >= kernel-3.10.0-326.el7
+- Resolves: #1265218
+
+* Tue Sep 22 2015 Petr Oros <poros@redhat.com> 2.0.8-14
+- Classify device connectivity issues as global errors
+- For >= kernel-3.10.0-319.el7
+- Resolves: #1265218
+
+* Wed Sep 9 2015 Petr Oros <poros@redhat.com> 2.0.8-13
+- rebuild for >= kernel-3.10.0-315.el7
+- Resolves: #1245327
+
+* Thu Sep 3 2015 Petr Oros <poros@redhat.com> 2.0.8-12
+- rebuild for kernel-3.10.0-313.el7
+- Resolves: #1245327
+
+* Wed Aug 19 2015 Petr Oros <poros@redhat.com> 2.0.8-11
+- rebuild for kernel-3.10.0-306.0.1.el7
+- Resolves: #1245327
+
+* Tue Aug 18 2015 Petr Oros <poros@redhat.com> 2.0.8-10
+- rebuild for kernel-3.10.0-306.el7
+- Resolves: #1245327
+
+* Tue Aug 4 2015 Petr Oros <poros@redhat.com> 2.0.8-9
+- rebuild for kernel-3.10.0-302.el7
+- Resolves: #1245327
+
 * Wed Jan 30 2015 Dave Anderson <anderson@redhat.com> 2.0.8-8
 - rebuild for kernel-3.10.0-229.el7
 
