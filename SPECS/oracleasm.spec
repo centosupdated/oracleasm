@@ -1,9 +1,9 @@
 %define kmod_name		oracleasm
 %define kmod_driver_version	2.0.8
-%define kmod_rpm_release	17
+%define kmod_rpm_release	19
 %define kmod_git_hash		73eec1df4b6aec6e850db5015d74dbf6dee01e01
-%define kmod_kernel_version	3.10.0-510.el7
-%define kernel_version		3.10.0-510.el7
+%define kmod_kernel_version	3.10.0-685.el7
+%define kernel_version		3.10.0-685.el7
 %define kmod_kbuild_dir		drivers/block/oracleasm
 
 
@@ -107,6 +107,14 @@ fi
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Mon Jun 26 2017 Petr Oros <poros@redhat.com> 2.0.8-19
+- For >= kernel-3.10.0-685.el7
+- Resolves: #1441193
+
+* Thu Apr 13 2017 Petr Oros <poros@redhat.com> 2.0.8-18
+- For >= kernel-3.10.0-650.el7
+- Resolves: #1441193
+
 * Mon Sep 26 2016 Petr Oros <poros@redhat.com> 2.0.8-17
 - For >= kernel-3.10.0-510.el7
 - Resolves: #1354376
@@ -144,7 +152,7 @@ rm -rf $RPM_BUILD_ROOT
 - rebuild for kernel-3.10.0-302.el7
 - Resolves: #1245327
 
-* Wed Jan 30 2015 Dave Anderson <anderson@redhat.com> 2.0.8-8
+* Fri Jan 30 2015 Dave Anderson <anderson@redhat.com> 2.0.8-8
 - rebuild for kernel-3.10.0-229.el7
 
 * Wed Jan 28 2015 Jan Blazek <jblazek@redhat.com> 2.0.8-7
