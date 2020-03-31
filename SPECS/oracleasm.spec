@@ -1,9 +1,9 @@
 %define kmod_name		oracleasm
 %define kmod_driver_version	2.0.8
-%define kmod_rpm_release	26
+%define kmod_rpm_release	27
 %define kmod_git_hash		73eec1df4b6aec6e850db5015d74dbf6dee01e01
-%define kmod_kernel_version	3.10.0-1043.el7
-%define kernel_version		3.10.0-1043.el7
+%define kmod_kernel_version	3.10.0-1082.el7
+%define kernel_version		3.10.0-1082.el7
 %define kmod_kbuild_dir		drivers/block/oracleasm
 
 
@@ -109,6 +109,10 @@ fi
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Tue Aug 27 2019 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-27
+- For >= kernel-3.10.0-1082.el7
+- Resolves: #1746010
+
 * Mon Apr 29 2019 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-26
 - Revert the addition
   of "oracleasm-claim-FMODE_EXCL-access-on-disk-during-asm.patch"
