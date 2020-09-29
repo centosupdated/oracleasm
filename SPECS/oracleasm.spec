@@ -1,9 +1,9 @@
 %define kmod_name		oracleasm
 %define kmod_driver_version	2.0.8
-%define kmod_rpm_release	27
+%define kmod_rpm_release	28
 %define kmod_git_hash		73eec1df4b6aec6e850db5015d74dbf6dee01e01
-%define kmod_kernel_version	3.10.0-1127.el7
-%define kernel_version		3.10.0-1127.el7
+%define kmod_kernel_version	3.10.0-1133.el7
+%define kernel_version		3.10.0-1133.el7
 %define kmod_kbuild_dir		drivers/block/oracleasm
 
 
@@ -109,6 +109,10 @@ fi
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Tue Apr 14 2020 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-28
+- For >= kernel-3.10.0-1133.el7
+- Resolves: #1816497
+
 * Tue Aug 27 2019 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-27
 - For >= kernel-3.10.0-1082.el7
 - Resolves: #1746010
