@@ -2,8 +2,8 @@
 %define kmod_driver_version	2.0.8
 %define kmod_rpm_release	28
 %define kmod_git_hash		73eec1df4b6aec6e850db5015d74dbf6dee01e01
-%define kmod_kernel_version	3.10.0-1133.el7
-%define kernel_version		3.10.0-1133.el7
+%define kmod_kernel_version	3.10.0-1160.el7
+%define kernel_version		3.10.0-1160.el7
 %define kmod_kbuild_dir		drivers/block/oracleasm
 
 
